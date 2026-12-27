@@ -135,6 +135,7 @@ export const updates = {
 	weak_password_schemes: '2.4.0',
 	variables_auth_variables_protocol: '2.4.0',
 	variables_login_variables_protocol: '2.4.0',
+	variables_login_variables_ssl_curve: '2.4.6',
 	variables_owner_user_added: '2.4.0',
 	var_expand: '2.4.0',
 	var_expand_regexp_replacement: '2.4.6',

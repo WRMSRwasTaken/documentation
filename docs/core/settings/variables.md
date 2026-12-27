@@ -331,6 +331,7 @@ See also:
 | `owner_user` | For shared storage this is the `user` variable of the owner, otherwise it is the same as `user`.<br />[[added,variables_owner_user_added]] |
 | `passdb:<name>` | Return passdb extra field "name". ASCII control characters and invalid UTF-8 bytes in the value are replaced with `?`. [[changed,login_passdb_variables_sanitized]] |
 | `passdb:forward_<name>` | Used by proxies to pass on extra fields to the next hop, see [[link,auth_forward_fields]]. ASCII control characters and invalid UTF-8 bytes in the value are replaced with `?`. [[changed,login_passdb_variables_sanitized]] |
+| `ssl:curve` | Negotiated TLS key exchange curve or group, e.g., `x25519`, `secp256r1` or `X25519MLKEM768`. Empty if none was used. Requires OpenSSL 3.2 or newer.<br/>[[added,variables_login_variables_ssl_curve]] |
 
 ## Authentication Variables
 

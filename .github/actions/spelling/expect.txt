@@ -479,6 +479,7 @@ mimepart
 missingok
 MITM
 mkhomedir
+MLKEM
 mmencode
 MMIME
 mnt
