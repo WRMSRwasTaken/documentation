@@ -91,7 +91,7 @@ Examples:
 
 ::: code-group
 ```[Configuration]
-login=%{orig_username} pwhash=%{hashed_password} remote=%{real_rip} attrs/ja3=%{ssl_ja3_hash} attrs/extra=value
+login=%{orig_username} pwhash=%{hashed_password} remote=%{real_rip} attrs/ja3=%{ssl:ja3_hash} attrs/extra=value
 ```
 
 ```json[JSON Result]

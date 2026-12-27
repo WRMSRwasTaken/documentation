@@ -569,8 +569,8 @@ ssl_client_ca_file = /path/to/pem/bundle
 Dovecot supports calculating [JA3 hash][ja3-hash] for checking client TLS
 implementation.
 
-This adds `ssl_ja3` and `ssl_ja3_hash` to [[variable,login]], to be used
-with [[setting,login_log_format_elements]] and `ssl_ja3_hash` for
+This adds `ssl:ja3` and `ssl:ja3_hash` to [[variable,login]], to be used
+with [[setting,login_log_format_elements]] and `ssl:ja3_hash` for
 [[variable,auth]], to be used with, e.g., [[link,auth_policy]].
 
 To get JA3 values, you will need to use OpenSSL 1.1 or newer.

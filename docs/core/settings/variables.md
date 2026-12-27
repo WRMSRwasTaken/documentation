@@ -320,18 +320,23 @@ See also:
 | `real_local_port` | Similar to `real_local_ip` except for port instead of IP. |
 | `mechanism` | [[link,sasl]], e.g., PLAIN. |
 | `secured` | "TLS" with established SSL/TLS connections, "TLS handshaking", or "TLS [handshaking]: error text" if disconnecting due to TLS error. "secured" with secured connections (see: [[setting,ssl]]). Otherwise empty. |
-| `ssl_security` | TLS session security string. If HAProxy is configured and it terminated the TLS connection, contains "(proxied)". |
-| `ssl_ja3` | [[link,ssl_ja3]] composed from TLS Client Hello. |
-| `ssl_ja3_hash` | MD5 hash from [[link,ssl_ja3]] composed from TLS Client Hello. |
-| `ssl_client_cert_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate. |
-| `ssl_client_cert_pubkey_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate public key. |
+| `ssl_security` | [[deprecated,variables_ssl_provider_added]] Use `ssl:security` instead. |
+| `ssl_ja3` | [[deprecated,variables_ssl_provider_added]] Use `ssl:ja3` instead. |
+| `ssl_ja3_hash` | [[deprecated,variables_ssl_provider_added]] Use `ssl:ja3_hash` instead. |
+| `ssl_client_cert_fp` | [[deprecated,variables_ssl_provider_added]] Use `ssl:client_cert_fp` instead. |
+| `ssl_client_cert_pubkey_fp` | [[deprecated,variables_ssl_provider_added]] Use `ssl:client_cert_pubkey_fp` instead. |
 | `mail_pid` | PID for process that handles the mail session post-login. |
 | `original_user` | Same as `user`, except using the original username the client sent before any changes by auth process. With master user logins (also with [[setting,auth_master_user_separator]] based logins),this contains only the original master username. |
 | `listener` | Socket listener name as specified in config file, which accepted the client connection. |
 | `owner_user` | For shared storage this is the `user` variable of the owner, otherwise it is the same as `user`.<br />[[added,variables_owner_user_added]] |
 | `passdb:<name>` | Return passdb extra field "name". ASCII control characters and invalid UTF-8 bytes in the value are replaced with `?`. [[changed,login_passdb_variables_sanitized]] |
 | `passdb:forward_<name>` | Used by proxies to pass on extra fields to the next hop, see [[link,auth_forward_fields]]. ASCII control characters and invalid UTF-8 bytes in the value are replaced with `?`. [[changed,login_passdb_variables_sanitized]] |
-| `ssl:curve` | Negotiated TLS key exchange curve or group, e.g., `x25519`, `secp256r1` or `X25519MLKEM768`. Empty if none was used. Requires OpenSSL 3.2 or newer.<br/>[[added,variables_login_variables_ssl_curve]] |
+| `ssl:security` | TLS session security string. If HAProxy is configured and it terminated the TLS connection, contains "(proxied)".<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:curve` | Negotiated TLS key exchange curve or group, e.g., `x25519`, `secp256r1` or `X25519MLKEM768`. Empty if none was used. Requires OpenSSL 3.2 or newer.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:ja3` | [[link,ssl_ja3]] composed from TLS Client Hello.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:ja3_hash` | MD5 hash from [[link,ssl_ja3]] composed from TLS Client Hello.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:client_cert_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:client_cert_pubkey_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate public key.<br/>[[added,variables_ssl_provider_added]] |
 
 ## Authentication Variables
 
@@ -360,15 +365,18 @@ See also:
 | `mechanism` | [[link,sasl]], e.g., PLAIN. |
 | `password` | Cleartext password from cleartext authentication mechanism. |
 | `secured` | "TLS" with established SSL/TLS connections, "secured" with secured connections (see: [[setting,ssl]]). Otherwise empty. |
-| `ssl_ja3_hash` | MD5 hash from JA3 string composed from TLS Client Hello. |
-| `ssl_client_cert_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate. |
-| `ssl_client_cert_pubkey_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate public key. |
+| `ssl_ja3_hash` | [[deprecated,variables_ssl_provider_added]] Use `ssl:ja3_hash` instead. |
+| `ssl_client_cert_fp` | [[deprecated,variables_ssl_provider_added]] Use `ssl:client_cert_fp` instead. |
+| `ssl_client_cert_pubkey_fp` | [[deprecated,variables_ssl_provider_added]] Use `ssl:client_cert_pubkey_fp` instead. |
 | `cert` | "valid" if client had sent a valid client certificate, otherwise empty. |
 | `login_user` | For master user logins: Logged in user@domain. |
 | `master_user` | For master user logins: The master username. |
 | `original_user` | Same as `user`, except using the original username the client sent before any changes by auth process. |
 | `passdb:<name>` | Return passdb extra field "name". |
 | `userdb:<name>` | Return userdb extra field "name". Note that this can also be used in passdbs to access any userdb_\* extra fields added by previous passdb lookups. |
+| `ssl:ja3_hash` | MD5 hash from JA3 string composed from TLS Client Hello.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:client_cert_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate.<br/>[[added,variables_ssl_provider_added]] |
+| `ssl:client_cert_pubkey_fp` | [[setting,ssl_peer_certificate_fingerprint_hash]] of client certificate public key.<br/>[[added,variables_ssl_provider_added]] |
 | `client_id` | If [[setting,imap_id_retain]] is enabled this variable is populated with the client ID request as IMAP arglist. For directly logging the ID see the [[event,imap_id_received]] event. |
 | `passdb:forward_<name>` | Used by proxies to pass on extra fields to the next hop, see [[link,auth_forward_fields]]. |
 | `id` | Internal ID number of the current passdb/userdb. |

@@ -12351,7 +12351,7 @@ Note: [[setting,auth_ssl_username_from_cert]] MUST be enabled.`
 		values: setting_types.STRING,
 		text: `
 An OpenSSL digest algorithm name to use to hash peer certificate names.
-Setting this value is required for \`ssl_client_cert_fp\` and \`ssl_client_cert_pubkey_fp\`
+Setting this value is required for \`ssl:client_cert_fp\` and \`ssl:client_cert_pubkey_fp\`
 availability in [[setting,login_log_format_elements]] and also in authentication
 variables. Weak algorithms are explicitly disallowed, such as MD5.`,
 	},
